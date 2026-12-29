@@ -65,23 +65,7 @@ function CrossSystemAnalysis({ linked, conflicts, timeline }) {
     setState('loading');
     setError('');
     try {
-      const payload = {
-        student: { id: student.id, name: student.name, campus: student.campus },
-        connectedSystems: SYSTEMS.filter((item) => linked.includes(item.id)).map(({ id, name }) => ({ id, name })),
-        availableSystems: SYSTEMS.map(({ id, name }) => ({ id, name })),
-        timeline,
-        ruleBasedFindings: conflicts,
-        timetable,
-        attendance: attendanceSummary,
-        maintenanceAlerts,
-        messMenu,
-        classTopics,
-        examMaterials,
-        campusPlaces,
-        events: srmapEvents,
-        shuttleRoutes,
-        clubs: srmapClubs,
-      };
+      const payload = { connectedSystems: linked };
       const response = await fetch('/api/cross-system-analysis', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },

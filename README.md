@@ -57,6 +57,12 @@ The server uses port 3000 by default.
 3. The server can send supplied system data to Gemini for structured analysis.
 4. The interface presents evidence, severity, and suggested next steps for the user to review.
 
+## API protection
+
+`/api/cross-system-analysis` accepts only a list of known system IDs, and the server builds the prompt from its own data. It also limits request size, rate-limits by connection address and across all users, and caches each result for 10 minutes.
+
+It has no login. Limits and cache are held in memory, so they reset on restart. Behind a reverse proxy, all users may share one per-address limit.
+
 ## Project status
 
 CrossCheck Me is a prototype exploring the problem of disconnected systems and fragmented information. Its sample rules and data are intended for demonstration, not for making real security, disciplinary, or administrative decisions.
